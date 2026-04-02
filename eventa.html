@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventa — Votre Événement, Notre Passion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── THEME VARIABLES ── */
+  :root {
+    --sand: #D4B896;
+    --taupe: #B8936A;
+    --deep-brown: #5C3D2E;
+    --soft-gray: #9E9088;
+    --rose: #C4887A;
+    --gold: #C9A96E;
+  }
+
+  [data-theme="dark"] {
+    --cream: #F5EFE6;
+    --warm-white: #FAF7F2;
+    --light-sand: #EDE3D5;
+    --charcoal: #2A2017;
+    --bg: #2A2017;
+    --bg-alt: rgba(245,239,230,0.02);
+    --border: rgba(201,169,110,0.12);
+    --border-hover: rgba(201,169,110,0.3);
+    --text-primary: #F5EFE6;
+    --text-muted: rgba(245,239,230,0.55);
+    --text-faint: rgba(245,239,230,0.3);
+    --nav-bg: rgba(42,32,23,0.97);
+    --nav-grad: rgba(42,32,23,0.95);
+    --card-bg: #2A2017;
+    --card-hover: rgba(201,169,110,0.06);
+    --intro-card-bg: rgba(245,239,230,0.04);
+    --service-num: rgba(201,169,110,0.06);
+    --service-num-hover: rgba(201,169,110,0.12);
+    --testi-bg: rgba(245,239,230,0.03);
+    --cta-radial: rgba(201,169,110,0.1);
+    --footer-bg: #2A2017;
+    --phone-bg: rgba(245,239,230,0.04);
+    --phone-border: rgba(201,169,110,0.2);
+    --ph-content-start: #FAF7F2;
+    --ph-content-end: #EDE3D5;
+    --ph-text: #5C3D2E;
+    --ph-sub: #9E9088;
+    --marquee-bg: rgba(201,169,110,0.04);
+    --scroll-hint-text: rgba(245,239,230,0.45);
+    --stat-border: rgba(201,169,110,0.3);
+    --shadow: rgba(0,0,0,0.5);
+    --grid-line: rgba(201,169,110,0.03);
+    --hero-text: #F5EFE6;
+    --hero-text-muted: rgba(245,239,230,0.75);
+    --hero-text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    --hero-gold: #C9A96E;
+  }
+
+  [data-theme="light"] {
+    --cream: #2A2017;
+    --warm-white: #FAF7F2;
+    --light-sand: #EDE3D5;
+    --charcoal: #FAF7F2;
+    --bg: #FAF7F2;
+    --bg-alt: rgba(201,169,110,0.04);
+    --border: rgba(92,61,46,0.12);
+    --border-hover: rgba(92,61,46,0.35);
+    --text-primary: #1A120A;
+    --text-muted: rgba(26,18,10,0.65);
+    --text-faint: rgba(26,18,10,0.38);
+    --nav-bg: rgba(250,247,242,0.97);
+    --nav-grad: rgba(250,247,242,0.95);
+    --card-bg: #FAF7F2;
+    --card-hover: rgba(201,169,110,0.08);
+    --intro-card-bg: rgba(92,61,46,0.04);
+    --service-num: rgba(201,169,110,0.08);
+    --service-num-hover: rgba(201,169,110,0.16);
+    --testi-bg: rgba(92,61,46,0.02);
+    --cta-radial: rgba(201,169,110,0.12);
+    --footer-bg: #FAF7F2;
+    --phone-bg: rgba(92,61,46,0.04);
+    --phone-border: rgba(92,61,46,0.2);
+    --ph-content-start: #FFFFFF;
+    --ph-content-end: #F5EFE6;
+    
+    --ph-text: #5C3D2E;
+    --ph-sub: #9E9088;
+    --marquee-bg: rgba(201,169,110,0.05);
+    --scroll-hint-text: rgba(42,32,23,0.45);
+    --stat-border: rgba(92,61,46,0.25);
+    --shadow: rgba(0,0,0,0.12);
+    --grid-line: rgba(92,61,46,0.025);
+    --hero-text: #F5EFE6;
+    --hero-text-muted: rgba(0,0,0,0.5);
+    --hero-text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    --hero-gold: #F0C878;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* ── THEME TOGGLE ── */
+  .theme-toggle {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 200;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .theme-toggle:hover {
+    border-color: var(--gold);
+    transform: scale(1.08);
+  }
+  .theme-toggle .icon-sun,
+  .theme-toggle .icon-moon {
+    position: absolute;
+    font-size: 1.2rem;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  [data-theme="dark"] .icon-sun  { opacity: 1; transform: rotate(0deg); }
+  [data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg); }
+  [data-theme="light"] .icon-sun  { opacity: 0; transform: rotate(-90deg); }
+  [data-theme="light"] .icon-moon { opacity: 1; transform: rotate(0deg); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, var(--nav-grad), transparent);
+    transition: padding 0.4s, background 0.4s;
+  }
+  nav.scrolled {
+    padding: 18px 60px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 100px; width: auto; object-fit: contain; transition: filter 0.4s, height 0.3s; }
+  nav.scrolled .nav-logo img { height: 46px; }
+  [data-theme="dark"]  .nav-logo img { filter: brightness(0) invert(1); }
+  [data-theme="light"] .nav-logo img { filter: brightness(0); }
+  .nav-links { display: flex; gap: 42px; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #FAF7F2; background: var(--gold);
+    padding: 12px 28px; text-decoration: none; transition: background 0.3s, transform 0.2s;
+    border-radius: 2px;
+  }
+  [data-theme="light"] .nav-cta { color: #FAF7F2; }
+  .nav-cta:hover { background: var(--sand); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero-wrapper { overflow-x: hidden; background: var(--bg); }
+  .hero {
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start;
+    min-height: 100dvh; overflow: hidden;
+  }
+  .hero-bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; z-index: 0;
+  }
+  .hero-bg-dimmer {
+    position: absolute; inset: 0; z-index: 1;
+    background: rgba(42,32,23,0.18);
+  }
+  [data-theme="light"] .hero-bg-dimmer { background: rgba(250,247,242,0.1); }
+
+  .hero-media-wrap {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 40px 100px var(--shadow);
+    z-index: 2;
+  }
+  .hero-media-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 20px; }
+  .hero-media-overlay {
+    position: absolute; inset: 0; border-radius: 20px;
+    background: rgba(42,32,23,0.45);
+  }
+  [data-theme="light"] .hero-media-overlay { background: rgba(30,18,8,0.52); }
+
+  .hero-slide-row {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10; display: flex; flex-direction: column;
+    align-items: center; gap: 8px; pointer-events: none; width: 100%;
+  }
+  .hero-word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300; color: var(--hero-text); line-height: 1; white-space: nowrap;
+    text-shadow: var(--hero-text-shadow);
+  }
+  .hero-word em { font-style: italic; color: var(--hero-gold); }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .hero-scroll-hint span {
+    font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--scroll-hint-text); white-space: nowrap;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  .hero-content-reveal {
+    position: relative; z-index: 5; width: 100%;
+    padding: 100px 50px 0 50px;
+    opacity: 0; transition: opacity 0.7s ease; pointer-events: none;
+  }
+  .hero-content-reveal.visible { opacity: 1; pointer-events: auto; }
+  .hero-content-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 28px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,169,110,0.25);
+    background: rgba(201,169,110,0.08);
+    padding: 6px 18px; border-radius: 999px;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); backdrop-filter: blur(8px);
+  }
+  .hero-badge-dot { position: relative; width: 8px; height: 8px; flex-shrink: 0; }
+  .hero-badge-dot::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: var(--gold); animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite; opacity: 0.75;
+  }
+  .hero-badge-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); }
+  @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+    color: var(--hero-text); text-shadow: var(--hero-text-shadow);
+  }
+  .hero-title em { font-style: italic; color: var(--hero-gold); }
+  .hero-subtitle {
+    font-size: 1rem; font-weight: 300; letter-spacing: 0.06em;
+    color: var(--hero-text-muted); max-width: 480px; line-height: 1.9;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.1);
+  }
+  .hero-actions { display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 40px; background: var(--gold); color: #FAF7F2;
+    text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 400;
+    border-radius: 999px; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--sand); transform: translateY(-2px) scale(1.03); box-shadow: 0 0 0 6px rgba(201,169,110,0.18); }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-outline {
+    padding: 15px 40px; border: 1px solid rgba(201,169,110,0.5);
+    color: #F5EFE6; text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 300;
+    border-radius: 999px; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; background: var(--marquee-bg);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .marquee-track { display: flex; white-space: nowrap; animation: marquee 25s linear infinite; }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 24px; padding: 0 32px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    font-weight: 300; font-style: italic;
+    color: rgba(201,169,110,0.6); letter-spacing: 0.05em;
+  }
+  [data-theme="light"] .marquee-item { color: rgba(92,61,46,0.5); }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.4; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 130px 60px; transition: background 0.4s; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+
+  /* ── INTRO ── */
+  .intro-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center; max-width: 1300px; margin: 0 auto;
+  }
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.15; margin-bottom: 32px;
+    color: var(--text-primary);
+  }
+  .intro-title em { font-style: italic; color: var(--gold); }
+  .intro-text { font-size: 0.95rem; line-height: 2; color: var(--text-muted); margin-bottom: 24px; }
+  .intro-stat-row { display: flex; gap: 48px; margin-top: 52px; }
+  .stat { border-left: 1px solid var(--stat-border); padding-left: 24px; }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
+
+  .intro-card {
+    background: var(--intro-card-bg); border: 1px solid var(--border);
+    padding: 52px 48px; position: relative;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .intro-card::before {
+    content: ''; position: absolute; top: -1px; left: 32px; right: 32px;
+    height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--gold); opacity: 0.3; line-height: 1; margin-bottom: 8px; }
+  .quote-text { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; font-weight: 300; line-height: 1.7; color: var(--text-primary); margin-bottom: 28px; }
+  .quote-author { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── SERVICES ── */
+  .services-section {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .services-inner { max-width: 1300px; margin: 0 auto; }
+  .services-header { text-align: center; margin-bottom: 80px; }
+  .services-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; color: var(--text-primary); }
+  .services-title em { font-style: italic; color: var(--gold); }
+  .services-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 16px; letter-spacing: 0.05em; line-height: 1.9; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+  }
+  .service-card {
+    background: var(--card-bg); padding: 52px 44px;
+    position: relative; overflow: hidden; transition: background 0.4s;
+  }
+  .service-card:hover { background: var(--card-hover); }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-hover), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px; font-size: 1.3rem; color: var(--gold);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .service-card:hover .service-icon { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 16px; color: var(--text-primary); }
+  .service-desc { font-size: 0.88rem; line-height: 1.9; color: var(--text-muted); }
+  .service-number {
+    position: absolute; top: 28px; right: 36px;
+    font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300;
+    color: var(--service-num); line-height: 1; transition: color 0.3s;
+  }
+  .service-card:hover .service-number { color: var(--service-num-hover); }
+
+  /* ── HOW IT WORKS ── */
+  .how-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; align-items: start;
+  }
+  .how-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 28px; color: var(--text-primary); }
+  .how-title em { font-style: italic; color: var(--gold); }
+  .how-text { font-size: 0.88rem; line-height: 2; color: var(--text-muted); margin-bottom: 44px; }
+  .how-steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 28px; padding: 32px 0;
+    border-bottom: 1px solid var(--border); position: relative; transition: all 0.3s;
+  }
+  .step:hover { padding-left: 12px; }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--text-faint); line-height: 1; flex-shrink: 0; width: 44px; transition: color 0.3s; }
+  .step:hover .step-num { color: var(--gold); }
+  .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; margin-bottom: 8px; color: var(--text-primary); }
+  .step-desc { font-size: 0.83rem; line-height: 1.85; color: var(--text-muted); }
+
+  /* ── APP SECTION ── */
+  .app-section {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--border);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .app-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: center; }
+  .phones-mockup { position: relative; height: 580px; display: flex; align-items: center; justify-content: center; }
+  .phone {
+    width: 200px; height: 420px; background: var(--phone-bg);
+    border: 1px solid var(--phone-border); border-radius: 28px;
+    position: absolute; overflow: hidden; box-shadow: 0 40px 80px var(--shadow);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .phone-main { z-index: 3; transform: translateY(0) scale(1); width: 220px; height: 460px; }
+  .phone-left { z-index: 2; transform: translateX(-150px) translateY(20px) rotate(-6deg) scale(0.88); opacity: 0.6; }
+  .phone-right { z-index: 2; transform: translateX(150px) translateY(30px) rotate(5deg) scale(0.85); opacity: 0.55; }
+  .phone-screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .phone-notch { height: 28px; background: rgba(42,32,23,0.9); display: flex; align-items: center; justify-content: center; }
+  [data-theme="light"] .phone-notch { background: rgba(92,61,46,0.9); }
+  .phone-notch-pill { width: 80px; height: 8px; background: rgba(42,32,23,1); border-radius: 4px; }
+  .phone-content-main { flex: 1; background: linear-gradient(135deg, var(--ph-content-start) 0%, var(--ph-content-end) 100%); display: flex; flex-direction: column; padding: 16px; gap: 10px; }
+  .ph-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .ph-logo { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--ph-text); font-weight: 400; }
+  .ph-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--sand); }
+  .ph-search { background: white; border-radius: 8px; height: 28px; display: flex; align-items: center; padding: 0 10px; gap: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .ph-search-icon { font-size: 0.55rem; color: var(--ph-sub); }
+  .ph-search-text { font-size: 0.45rem; color: var(--ph-sub); letter-spacing: 0.02em; }
+  .ph-chips { display: flex; gap: 5px; }
+  .ph-chip { padding: 3px 8px; border-radius: 20px; font-size: 0.4rem; letter-spacing: 0.05em; font-weight: 500; }
+  .ph-chip-active { background: var(--deep-brown); color: white; }
+  .ph-chip-inactive { background: white; color: var(--soft-gray); }
+  .ph-card { background: white; border-radius: 10px; height: 70px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; position: relative; }
+  .ph-card-img { height: 40px; background: linear-gradient(135deg, var(--sand), var(--taupe)); }
+  .ph-card-info { padding: 5px 8px; }
+  .ph-card-title { font-size: 0.45rem; color: var(--ph-text); font-weight: 500; }
+  .ph-card-sub { font-size: 0.4rem; color: var(--ph-sub); }
+  .ph-card-badge { position: absolute; top: 5px; right: 5px; background: var(--gold); color: white; font-size: 0.35rem; padding: 2px 5px; border-radius: 4px; }
+  .phone-content-side { flex: 1; background: linear-gradient(135deg, var(--ph-content-start) 0%, var(--ph-content-end) 100%); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .ph-s-hero { height: 80px; background: linear-gradient(135deg, var(--taupe), var(--deep-brown)); border-radius: 10px; }
+  .ph-s-row { display: flex; gap: 6px; }
+  .ph-s-card { flex: 1; height: 55px; background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+  .app-right .section-label { margin-bottom: 20px; }
+  .app-right h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 28px; color: var(--text-primary); }
+  .app-right h2 em { font-style: italic; color: var(--gold); }
+  .app-right p { font-size: 0.9rem; line-height: 2; color: var(--text-muted); margin-bottom: 44px; }
+  .app-features { display: flex; flex-direction: column; gap: 0; }
+  .app-feat { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); transition: color 0.3s; }
+  .app-feat:hover { color: var(--text-primary); }
+  .feat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .store-badges { display: flex; gap: 16px; margin-top: 44px; }
+  .store-badge { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); padding: 12px 24px; text-decoration: none; transition: all 0.3s; }
+  .store-badge:hover { border-color: var(--gold); background: var(--card-hover); }
+  .store-badge-icon { font-size: 1.4rem; }
+  .store-badge-sub { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+  .store-badge-name { font-size: 0.9rem; font-weight: 400; color: var(--text-primary); }
+
+  /* ── CATEGORIES ── */
+  .categories-inner { max-width: 1300px; margin: 0 auto; }
+  .categories-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .cat-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; color: var(--text-primary); }
+  .cat-title em { font-style: italic; color: var(--gold); }
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cat-card {
+    position: relative; height: 280px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; text-decoration: none;
+  }
+  .cat-bg { position: absolute; inset: 0; transition: transform 0.6s ease; }
+  .cat-card:hover .cat-bg { transform: scale(1.05); }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(42,32,23,0.85) 0%, rgba(42,32,23,0.2) 60%, transparent 100%);
+    transition: opacity 0.3s;
+  }
+  [data-theme="light"] .cat-overlay { background: linear-gradient(to top, rgba(42,32,23,0.9) 0%, rgba(42,32,23,0.3) 60%, transparent 100%); }
+  .cat-card:hover .cat-overlay { opacity: 0.9; }
+  .cat-tag { position: absolute; top: 20px; right: 20px; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); background: rgba(42,32,23,0.7); padding: 5px 10px; backdrop-filter: blur(4px); }
+  .cat-name { position: relative; z-index: 2; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: #F5EFE6; margin-bottom: 6px; }
+  .cat-count { position: relative; z-index: 2; font-size: 0.72rem; letter-spacing: 0.15em; color: rgba(245,239,230,0.6); }
+  .cat-arrow { position: absolute; bottom: 28px; right: 28px; z-index: 2; width: 36px; height: 36px; border: 1px solid rgba(201,169,110,0.4); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.9rem; opacity: 0; transform: translate(8px, 8px); transition: all 0.3s; }
+  .cat-card:hover .cat-arrow { opacity: 1; transform: translate(0,0); }
+  .cat-wedding { grid-column: span 2; height: 380px; }
+  .bg-rose { background: linear-gradient(135deg, #8B4A4A, #C4887A, #D4B896); }
+  .bg-gold { background: linear-gradient(135deg, #4A3828, #8B6914, #C9A96E); }
+  .bg-sage { background: linear-gradient(135deg, #3A4A3A, #6B8E6B, #A8C5A0); }
+  .bg-navy { background: linear-gradient(135deg, #1A2440, #2D4270, #6B8CC4); }
+  .bg-clay { background: linear-gradient(135deg, #5C3D2E, #B8936A, #E8C4A0); }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section { background: var(--testi-bg); border-top: 1px solid var(--border); transition: background 0.4s; }
+  .testi-inner { max-width: 1200px; margin: 0 auto; }
+  .testi-header { text-align: center; margin-bottom: 72px; }
+  .testi-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: var(--text-primary); }
+  .testi-title em { font-style: italic; color: var(--gold); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi-card { background: var(--intro-card-bg); border: 1px solid var(--border); padding: 44px 40px; position: relative; transition: border-color 0.3s, background 0.3s; }
+  .testi-card:hover { border-color: var(--border-hover); background: var(--card-hover); }
+  .testi-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.2em; margin-bottom: 24px; }
+  .testi-text { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; font-weight: 300; line-height: 1.8; color: var(--text-primary); margin-bottom: 32px; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--deep-brown); font-weight: 400; border: 1px solid var(--border); }
+  .testi-name { font-size: 0.85rem; font-weight: 400; color: var(--text-primary); }
+  .testi-event { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; margin-top: 3px; }
+
+  /* ── CTA ── */
+  .cta-section { position: relative; padding: 160px 60px; text-align: center; overflow: hidden; }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, var(--cta-radial) 0%, transparent 70%), var(--bg);
+    transition: background 0.4s;
+  }
+  .cta-lines {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 80px);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+  .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 28px; color: var(--text-primary); }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-sub { font-size: 0.92rem; line-height: 1.9; color: var(--text-muted); margin-bottom: 52px; }
+  .cta-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  /* light mode btn-outline in dark hero / cta */
+  [data-theme="light"] .cta-section .btn-outline,
+  [data-theme="light"] .how-left .btn-primary { }
+  [data-theme="light"] .nav-links a {
+    color: #1A120A;
+  }
+  [data-theme="light"] .hero-badge {
+    color: #5C3D2E;
+    background: rgba(92,61,46,0.08);
+    border-color: rgba(92,61,46,0.25);
+  }
+  [data-theme="light"] .btn-outline { border-color: rgba(92,61,46,0.4); color: var(--text-primary); }
+  [data-theme="light"] .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--border); padding: 80px 60px 48px; background: var(--footer-bg); transition: background 0.4s, border-color 0.4s; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1300px; margin: 0 auto; padding-bottom: 60px; border-bottom: 1px solid var(--border); }
+  .footer-logo { margin-bottom: 20px; display: block; text-decoration: none; }
+  .footer-logo img { height: 60px; width: auto; object-fit: contain; transition: filter 0.4s; }
+  [data-theme="dark"]  .footer-logo img { filter: brightness(0) invert(1); }
+  [data-theme="light"] .footer-logo img { filter: brightness(0); }
+  .footer-desc { font-size: 0.85rem; line-height: 1.9; color: var(--text-muted); max-width: 280px; margin-bottom: 28px; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text-muted); font-size: 0.85rem; transition: all 0.3s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--text-primary); }
+  .footer-bottom { max-width: 1300px; margin: 0 auto; padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.05em; }
+  .footer-bottom-links { display: flex; gap: 28px; }
+  .footer-bottom-links a { font-size: 0.72rem; color: var(--text-faint); text-decoration: none; letter-spacing: 0.1em; transition: color 0.3s; }
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes scrollPulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.3; transform: scaleY(0.6); } }
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-wedding { grid-column: span 1; height: 280px; }
+    .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    .intro-section, .how-inner, .app-inner { grid-template-columns: 1fr; gap: 60px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .section { padding: 80px 24px; }
+    .services-grid, .categories-grid, .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-section { padding: 100px 24px; }
+    footer { padding: 60px 24px 36px; }
+    .intro-stat-row { gap: 28px; flex-wrap: wrap; }
+    .hero-actions { flex-direction: column; }
+    .theme-toggle { bottom: 20px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle" title="Changer le thème" aria-label="Toggle theme">
+  <span class="icon-sun">☀️</span>
+  <span class="icon-moon">🌙</span>
+</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="Design_sans_titre__4_-removebg-preview.png" alt="Eventa"></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#app">L'Application</a></li>
+    <li><a href="#evenements">Événements</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Commencer</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrapper">
+<section class="hero" id="heroSection">
+  <img class="hero-bg-img" id="heroBgImg"
+    src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&auto=format&fit=crop&q=80"
+    alt="background mariage"/>
+  <div class="hero-bg-dimmer"></div>
+  <div class="hero-media-wrap" id="heroMediaWrap">
+    <img src="Gemini_Generated_Image_svy91lsvy91lsvy9 1.png" alt="Eventa mariage"/>
+    <div class="hero-media-overlay" id="heroMediaOverlay"></div>
+  </div>
+  <div class="hero-slide-row" id="heroSlideRow">
+    <div class="hero-word" id="heroWord1">Chaque <em>événement</em></div>
+    <div class="hero-word" id="heroWord2">devient légende</div>
+  </div>
+  <!--<div class="hero-scroll-hint" id="heroScrollHint">
+    <span>Défiler pour découvrir</span>
+    <div class="scroll-line"></div>
+  </div>-->
+  <div class="hero-content-reveal" id="heroContentReveal">
+    <div class="hero-content-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Votre moment. Notre savoir-faire.
+      </div>
+      <h1 class="hero-title">Chaque <em>événement</em><br>devient légende</h1>
+      <p class="hero-subtitle">Trouvez les meilleurs prestataires, lieux et services pour votre mariage ou tout autre événement — tout en un seul endroit.</p>
+      <div class="hero-actions">
+        <a href="#app" class="btn-primary">
+          Télécharger l'app
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn-outline">Découvrir</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Mariages <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Galas & Soirées <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Anniversaires <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Fiançailles <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Baptêmes <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Séminaires <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Réceptions <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Événements Corporate <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mariages <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Galas & Soirées <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Anniversaires <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Fiançailles <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Baptêmes <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Séminaires <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Réceptions <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Événements Corporate <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section" id="about">
+  <div class="intro-section">
+    <div class="intro-left reveal">
+      <p class="section-label">Notre Mission</p>
+      <h2 class="intro-title">L'événement parfait,<br><em>simplement à portée</em><br>de main</h2>
+      <p class="intro-text">Nous avons créé une plateforme qui réunit en un seul lieu tous les prestataires dont vous avez besoin. Photographes, traiteurs, fleuristes, décorateurs, musiciens — tous vérifiés et prêts à faire de votre événement une réussite exceptionnelle.</p>
+      <p class="intro-text">Parce que chaque grand moment de la vie mérite une organisation sans stress et une exécution parfaite.</p>
+      <div class="intro-stat-row">
+        <div class="stat"><div class="stat-number">500+</div><div class="stat-label">Prestataires</div></div>
+        <div class="stat"><div class="stat-number">2K+</div><div class="stat-label">Événements créés</div></div>
+        <div class="stat"><div class="stat-number">98%</div><div class="stat-label">Clients satisfaits</div></div>
+      </div>
+    </div>
+    <div class="intro-right reveal">
+      <div class="intro-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Nous croyons que chaque événement est une histoire unique. Notre rôle est de vous donner tous les outils pour l'écrire magnifiquement.</p>
+        <p class="quote-author">— L'équipe Eventa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <p class="section-label">Ce que nous offrons</p>
+      <h2 class="services-title">Des services <em>pensés</em><br>pour chaque besoin</h2>
+      <p class="services-sub">Une sélection rigoureuse de prestataires d'excellence pour chaque aspect de votre événement</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-number">01</div><div class="service-icon">🏛️</div><h3 class="service-name">Salles & Lieux</h3><p class="service-desc">Des espaces d'exception soigneusement sélectionnés : villas, jardins, salles de réception, rooftops et bien plus encore pour votre grand jour.</p></div>
+      <div class="service-card reveal"><div class="service-number">02</div><div class="service-icon">🍽️</div><h3 class="service-name">Traiteurs</h3><p class="service-desc">Des expériences gastronomiques inoubliables, des petits fours aux banquets les plus élaborés. Cuisine traditionnelle ou moderne, à votre goût.</p></div>
+      <div class="service-card reveal"><div class="service-number">03</div><div class="service-icon">💇</div><h3 class="service-name">Kerabou & Beauté</h3><p class="service-desc">Coiffeurs, maquilleurs et artistes kerabou pour sublimer la mariée et ses invités. Des professionnels qui magnifient chaque détail.</p></div>
+      <div class="service-card reveal"><div class="service-number">04</div><div class="service-icon">📸</div><h3 class="service-name">Photographes</h3><p class="service-desc">Capturez chaque instant précieux avec des professionnels qui savent voir l'émotion là où elle se cache. Photo & vidéo inclus.</p></div>
+      <div class="service-card reveal"><div class="service-number">05</div><div class="service-icon">🎵</div><h3 class="service-name">DJ & Musique</h3><p class="service-desc">DJ, orchestres, chaâbi, musique live — une ambiance parfaite qui crée l'atmosphère que vous rêvez d'avoir tout au long de la nuit.</p></div>
+      <div class="service-card reveal"><div class="service-number">06</div><div class="service-icon">🌹</div><h3 class="service-name">Décoration & Fleurs</h3><p class="service-desc">Des artisans floraux et décorateurs qui transforment les espaces en tableaux vivants. Chaque arrangement raconte votre histoire.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="comment">
+  <div class="how-inner">
+    <div class="how-left reveal">
+      <p class="section-label">Comment ça marche</p>
+      <h2 class="how-title">Simple, rapide,<br><em>et tellement efficace</em></h2>
+      <p class="how-text">Notre application a été conçue pour que l'organisation de votre événement soit une expérience agréable, pas un casse-tête.</p>
+      <a href="#app" class="btn-primary" style="display: inline-block; margin-top: 8px;">Voir l'application</a>
+    </div>
+    <div class="how-steps reveal">
+      <div class="step"><div class="step-num">01</div><div class="step-content"><h4 class="step-title">Créez un compte</h4><p class="step-desc">Inscrivez-vous gratuitement en quelques secondes. Renseignez vos informations et accédez immédiatement à toute la plateforme Eventa.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-content"><h4 class="step-title">Explorez les prestataires</h4><p class="step-desc">Naviguez dans notre catalogue de professionnels vérifiés, filtrez par catégorie, budget et disponibilité, et consultez les avis.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-content"><h4 class="step-title">Réservez en quelques clics</h4><p class="step-desc">Contactez directement vos prestataires favoris, signez votre contrat et effectuez votre paiement sécurisé — tout dans l'app.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-content"><h4 class="step-title">Vivez votre moment</h4><p class="step-desc">Profitez pleinement de votre événement. Notre équipe reste disponible jusqu'au dernier instant pour que tout soit parfait.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SHOWCASE -->
+<section class="section app-section" id="app">
+  <div class="app-inner">
+    <div class="phones-mockup reveal">
+      <div class="phone phone-left">
+        <div class="phone-screen">
+          <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+          <div class="phone-content-side">
+            <div class="ph-s-hero"></div>
+            <div class="ph-s-row"><div class="ph-s-card"></div><div class="ph-s-card"></div></div>
+            <div class="ph-s-row"><div class="ph-s-card" style="background: linear-gradient(135deg, var(--sand), var(--taupe)); opacity: 0.7;"></div><div class="ph-s-card"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone phone-main">
+        <div class="phone-screen">
+          <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+          <div class="phone-content-main">
+            <div class="ph-header"><span class="ph-logo">Eventa</span><div class="ph-avatar"></div></div>
+            <div class="ph-search"><span class="ph-search-icon">🔍</span><span class="ph-search-text">Rechercher un prestataire...</span></div>
+            <div class="ph-chips"><span class="ph-chip ph-chip-active">Mariages</span><span class="ph-chip ph-chip-inactive">Traiteurs</span><span class="ph-chip ph-chip-inactive">Photos</span></div>
+            <div class="ph-card"><div class="ph-card-img" style="background: linear-gradient(135deg, #C4887A, #8B4A4A);"></div><div class="ph-card-info"><div class="ph-card-title">Salle Al Baraka</div><div class="ph-card-sub">Mariage · Jusqu'à 300 invités</div></div><div class="ph-card-badge">⭐ 4.9</div></div>
+            <div class="ph-card"><div class="ph-card-img" style="background: linear-gradient(135deg, #C9A96E, #5C3D2E);"></div><div class="ph-card-info"><div class="ph-card-title">Studio Lumière</div><div class="ph-card-sub">Photographie & Vidéo</div></div><div class="ph-card-badge">⭐ 5.0</div></div>
+            <div class="ph-card"><div class="ph-card-img" style="background: linear-gradient(135deg, #6B8E6B, #3A4A3A);"></div><div class="ph-card-info"><div class="ph-card-title">Les Saveurs Dorées</div><div class="ph-card-sub">Traiteur · Cuisine gastronomique</div></div><div class="ph-card-badge">⭐ 4.8</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone phone-right">
+        <div class="phone-screen">
+          <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+          <div class="phone-content-side">
+            <div class="ph-s-hero" style="background: linear-gradient(135deg, #C9A96E, #8B6914);"></div>
+            <div style="padding: 8px 0; font-size: 0.4rem; color: var(--ph-text); font-weight: 500; letter-spacing: 0.05em;">MON MARIAGE — 14 JUIN</div>
+            <div class="ph-s-row"><div class="ph-s-card" style="background: #F0E8DC; border-radius: 8px; height: 36px;"></div></div>
+            <div class="ph-s-row"><div class="ph-s-card" style="height: 36px;"></div><div class="ph-s-card" style="height: 36px; background: linear-gradient(135deg, var(--taupe), var(--deep-brown)); opacity: 0.6;"></div></div>
+            <div style="margin-top: 4px; height: 28px; background: var(--deep-brown); border-radius: 6px; display: flex; align-items: center; justify-content: center;"><span style="font-size: 0.4rem; color: white; letter-spacing: 0.1em;">CONFIRMER LA RÉSERVATION</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-right reveal">
+      <p class="section-label">L'Application Mobile</p>
+      <h2>Tout ce qu'il<br>vous faut, dans<br>votre <em>poche</em></h2>
+      <p>Une application intuitive et élégante, conçue pour vous accompagner dans chaque étape de votre organisation.</p>
+      <div class="app-features">
+        <div class="app-feat"><span class="feat-dot"></span> Plus de 500 prestataires vérifiés</div>
+        <div class="app-feat"><span class="feat-dot"></span> Messagerie directe avec les professionnels</div>
+        <div class="app-feat"><span class="feat-dot"></span> Gestion de budget intégrée</div>
+        <div class="app-feat"><span class="feat-dot"></span> Check-list personnalisée</div>
+        <div class="app-feat"><span class="feat-dot"></span> Paiements sécurisés en ligne</div>
+        <div class="app-feat"><span class="feat-dot"></span> Avis et évaluations authentiques</div>
+      </div>
+      <div class="store-badges">
+        <a href="#" class="store-badge"><span class="store-badge-icon">🍎</span><div class="store-badge-text"><div class="store-badge-sub">Disponible sur</div><div class="store-badge-name">App Store</div></div></a>
+        <a href="#" class="store-badge"><span class="store-badge-icon">▶</span><div class="store-badge-text"><div class="store-badge-sub">Disponible sur</div><div class="store-badge-name">Google Play</div></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="evenements">
+  <div class="categories-inner">
+    <div class="categories-header reveal">
+      <div>
+        <p class="section-label">Types d'événements</p>
+        <h2 class="cat-title">Chaque <em>occasion</em><br>mérite le meilleur</h2>
+      </div>
+    </div>
+    <div class="categories-grid reveal">
+      <div class="cat-card cat-wedding"><div class="cat-bg bg-rose" style="position:absolute;inset:0;"></div><div class="cat-overlay"></div><div class="cat-tag">Le plus populaire</div><h3 class="cat-name">Mariages & Noces</h3><p class="cat-count">280+ prestataires disponibles</p><div class="cat-arrow">→</div></div>
+      <div class="cat-card"><div class="cat-bg bg-gold" style="position:absolute;inset:0;"></div><div class="cat-overlay"></div><h3 class="cat-name">Fiançailles</h3><p class="cat-count">95+ prestataires</p><div class="cat-arrow">→</div></div>
+      <div class="cat-card"><div class="cat-bg bg-navy" style="position:absolute;inset:0;"></div><div class="cat-overlay"></div><h3 class="cat-name">Soirées & Galas</h3><p class="cat-count">120+ prestataires</p><div class="cat-arrow">→</div></div>
+      <div class="cat-card"><div class="cat-bg bg-sage" style="position:absolute;inset:0;"></div><div class="cat-overlay"></div><h3 class="cat-name">Anniversaires</h3><p class="cat-count">160+ prestataires</p><div class="cat-arrow">→</div></div>
+      <div class="cat-card"><div class="cat-bg bg-clay" style="position:absolute;inset:0;"></div><div class="cat-overlay"></div><h3 class="cat-name">Événements Pro</h3><p class="cat-count">75+ prestataires</p><div class="cat-arrow">→</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-section" id="temoignages">
+  <div class="testi-inner">
+    <div class="testi-header reveal">
+      <p class="section-label">Témoignages</p>
+      <h2 class="testi-title">Ils nous ont <em>fait confiance</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="testi-stars">★ ★ ★ ★ ★</div><p class="testi-text">"Eventa a complètement transformé l'organisation de notre mariage. En une seule application, nous avons trouvé notre photographe, notre traiteur et notre salle. Un miracle de simplicité."</p><div class="testi-author"><div class="testi-avatar" style="background: rgba(196,136,122,0.2);">S</div><div><div class="testi-name">Samira & Karim B.</div><div class="testi-event">Mariage · Tlemcen</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★ ★ ★ ★ ★</div><p class="testi-text">"La qualité des prestataires sur la plateforme est remarquable. Notre soirée de fiançailles a dépassé toutes nos espérances. Je recommande à toutes mes amies !"</p><div class="testi-author"><div class="testi-avatar" style="background: rgba(201,169,110,0.2);">N</div><div><div class="testi-name">Nadia L.</div><div class="testi-event">Fiançailles · Oran</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★ ★ ★ ★ ★</div><p class="testi-text">"Organiser une grande fête de 200 personnes semblait impossible. Avec Eventa, tout s'est mis en place en quelques jours. Une plateforme qui change vraiment la donne."</p><div class="testi-author"><div class="testi-avatar" style="background: rgba(107,142,107,0.2);">M</div><div><div class="testi-name">Mohamed A.</div><div class="testi-event">Anniversaire · Alger</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-lines"></div>
+  <div class="cta-inner reveal">
+    <p class="cta-eyebrow">Prêt à commencer ?</p>
+    <h2 class="cta-title">Votre plus beau<br><em>moment</em> commence ici</h2>
+    <p class="cta-sub">Rejoignez des milliers de personnes qui ont fait confiance à Eventa pour organiser l'événement de leur vie. Téléchargez l'application et commencez dès aujourd'hui.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-primary">Télécharger l'app gratuitement</a>
+      <a href="#" class="btn-outline">Devenir prestataire</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo"><img src="Design_sans_titre__4_-removebg-preview.png" alt="Eventa"></a>
+      <p class="footer-desc">La plateforme qui connecte ceux qui rêvent d'un événement parfait avec les professionnels qui le réalisent.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Plateforme</p>
+      <ul class="footer-links"><li><a href="#">Comment ça marche</a></li><li><a href="#">Les prestataires</a></li><li><a href="#">Télécharger l'app</a></li><li><a href="#">Tarifs</a></li></ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Événements</p>
+      <ul class="footer-links"><li><a href="#">Mariages</a></li><li><a href="#">Fiançailles</a></li><li><a href="#">Anniversaires</a></li><li><a href="#">Soirées & Galas</a></li></ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links"><li><a href="#">À propos</a></li><li><a href="#">Nous contacter</a></li><li><a href="#">Support</a></li><li><a href="#">Presse</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Eventa. Tous droits réservés.</p>
+    <div class="footer-bottom-links"><a href="#">Confidentialité</a><a href="#">Conditions</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+// ── THEME TOGGLE ─────────────────────────────────────────────────────────────
+(function () {
+  const btn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Persist preference
+  const saved = localStorage.getItem('eventa-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('eventa-theme', next);
+  });
+})();
+
+// ── SCROLL EXPANSION HERO ─────────────────────────────────────────────────────
+(function () {
+  const hero       = document.getElementById('heroSection');
+  const bgImg      = document.getElementById('heroBgImg');
+  const mediaWrap  = document.getElementById('heroMediaWrap');
+  const mediaOvl   = document.getElementById('heroMediaOverlay');
+  const word1      = document.getElementById('heroWord1');
+  const word2      = document.getElementById('heroWord2');
+  const scrollHint = document.getElementById('heroScrollHint');
+  const contentRev = document.getElementById('heroContentReveal');
+
+  if (!hero) return;
+
+  let progress = 0;
+  let expanded = false;
+  let touchStartY = 0;
+  let isMobile = window.innerWidth < 768;
+  let targetProg = 0;
+
+  window.addEventListener('resize', () => { isMobile = window.innerWidth < 768; });
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function applyProgress(p) {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const startW = isMobile ? 280 : 320;
+    const startH = isMobile ? 380 : 420;
+    const mW = startW + (W - startW) * p;
+    const mH = startH + (H - startH) * p;
+    mediaWrap.style.width        = mW + 'px';
+    mediaWrap.style.height       = mH + 'px';
+    mediaWrap.style.borderRadius = (20 * (1 - p)) + 'px';
+    if (mediaOvl) mediaOvl.style.opacity = 0.45 - p * 0.3;
+    if (bgImg) bgImg.style.opacity = 1 - p;
+    const slide = p * (isMobile ? 18 : 15);
+    if (word1) word1.style.transform = `translateX(-${slide}vw)`;
+    if (word2) word2.style.transform = `translateX(${slide}vw)`;
+    const wordOpacity = 1 - Math.max(0, (p - 0.5) / 0.5);
+    if (word1) word1.style.opacity = wordOpacity;
+    if (word2) word2.style.opacity = wordOpacity;
+    if (scrollHint) {
+      const hintY = H * 0.5 - 80 + p * (H * 0.5 - 40);
+      scrollHint.style.bottom  = (H - hintY - 80) + 'px';
+      scrollHint.style.opacity = clamp(1 - p * 4, 0, 1);
+    }
+    if (contentRev) {
+      if (p >= 0.92) contentRev.classList.add('visible');
+      else contentRev.classList.remove('visible');
+    }
+  }
+
+  function onDelta(delta) {
+    if (expanded && delta < 0 && window.scrollY <= 2) {
+      expanded = false; targetProg = 0; document.body.style.overflow = ''; return;
+    }
+    if (!expanded) {
+      targetProg = clamp(targetProg + delta * 0.0012, 0, 1);
+      if (targetProg >= 1) { targetProg = 1; expanded = true; document.body.style.overflow = ''; }
+    }
+  }
+
+  function tick() {
+    progress += (targetProg - progress) * 0.1;
+    if (Math.abs(targetProg - progress) > 0.0005) applyProgress(progress);
+    else if (Math.abs(progress - targetProg) > 0) { applyProgress(targetProg); progress = targetProg; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  applyProgress(0);
+  document.body.style.overflow = 'hidden';
+
+  window.addEventListener('wheel', function (e) {
+    if (!expanded) { e.preventDefault(); onDelta(e.deltaY); }
+  }, { passive: false });
+
+  window.addEventListener('touchstart', function (e) { touchStartY = e.touches[0].clientY; }, { passive: false });
+  window.addEventListener('touchmove', function (e) {
+    if (!expanded) {
+      e.preventDefault();
+      const dy = touchStartY - e.touches[0].clientY;
+      onDelta(dy * (dy < 0 ? 1.6 : 1));
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: false });
+
+  window.addEventListener('scroll', function () { if (!expanded) window.scrollTo(0, 0); });
+})();
+
+// ── NAV SCROLL ────────────────────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+// ── REVEAL ON SCROLL ──────────────────────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(r => observer.observe(r));
+
+// ── MARQUEE DUPLICATE ─────────────────────────────────────────────────────────
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
